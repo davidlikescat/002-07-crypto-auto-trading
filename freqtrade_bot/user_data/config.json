@@ -1,0 +1,159 @@
+{
+    "_note_모드": "=== TESTNET / DRY-RUN 설정 (안전한 모의 거래용) ===",
+
+    "_note_기본거래설정": [
+        "stake_currency: 거래에 사용할 기본 화폐 (USDT)",
+        "stake_amount: unlimited로 설정하면 tradable_balance_ratio에 따라 자동 분배",
+        "tradable_balance_ratio: 전체 잔고의 99%까지 거래에 사용",
+        "max_open_trades: 동시에 열 수 있는 최대 포지션 수",
+        "timeframe은 각 전략 파일에서 자체 관리 (CombinedTA=1h, AdaptiveGrid=5m)"
+    ],
+    "stake_currency": "USDT",
+    "stake_amount": "unlimited",
+    "tradable_balance_ratio": 0.99,
+    "max_open_trades": 5,
+
+    "_note_드라이런": [
+        "dry_run: true = 실제 돈을 사용하지 않는 모의 거래 모드",
+        "dry_run_wallet: 모의 거래에서 사용할 가상 지갑 잔고 (1000 USDT)"
+    ],
+    "dry_run": true,
+    "dry_run_wallet": 1000,
+
+    "_note_거래소": [
+        "Binance Testnet 사용 (실제 자금 사용 안 함)",
+        "key/secret: Binance Testnet API 키를 여기에 입력하세요",
+        "  → https://testnet.binance.vision/ 에서 발급",
+        "ccxt_config.enableRateLimit: API 호출 속도 제한 (차단 방지)"
+    ],
+    "exchange": {
+        "name": "binance",
+        "key": "txxu2ugoZPxXwReZlI0yTncIyfvLTQZhIxicPzqpFqQ8NSHUU2zKM1WW4DBxRHsY",
+        "secret": "dREaHPXkyYQbHm6TQbMOAHGCArQkFeBm1LqROAEL4lAMgu2kKlkDBSqm0SLFkpjZ",
+        "ccxt_config": {
+            "enableRateLimit": true
+        },
+        "ccxt_sync_config": {
+            "enableRateLimit": true
+        },
+        "ccxt_async_config": {
+            "enableRateLimit": true
+        },
+        "urls": {
+            "api": {
+                "public": "https://testnet.binance.vision/api/v3",
+                "private": "https://testnet.binance.vision/api/v3"
+            }
+        },
+        "pair_whitelist": [
+            "BTC/USDT",
+            "ETH/USDT",
+            "SOL/USDT",
+            "BNB/USDT",
+            "XRP/USDT"
+        ],
+        "pair_blacklist": [
+            "BNB/BTC"
+        ]
+    },
+
+    "_note_전략기본값": [
+        "minimal_roi, stoploss, trailing_stop은 각 전략 파일에서 자체 관리",
+        "config에서 덮어쓰면 전략별 최적 설정이 무시되므로 제거함"
+    ],
+
+    "_note_미체결타임아웃": [
+        "entry: 10분 내 매수 미체결 시 취소",
+        "exit: 10분 내 매도 미체결 시 취소"
+    ],
+    "unfilledtimeout": {
+        "entry": 10,
+        "exit": 10,
+        "exit_timeout_count": 0,
+        "unit": "minutes"
+    },
+
+    "_note_주문유형": [
+        "entry/exit: limit = 지정가 주문",
+        "stoploss: market = 시장가 손절 (빠른 체결 보장)",
+        "stoploss_on_exchange: true = 거래소에 스탑로스 등록",
+        "  → 봇이 꺼져도 손절 작동! (매우 중요)"
+    ],
+    "order_types": {
+        "entry": "limit",
+        "exit": "limit",
+        "emergency_exit": "market",
+        "stoploss": "market",
+        "stoploss_on_exchange": true,
+        "stoploss_on_exchange_interval": 60,
+        "stoploss_on_exchange_limit_ratio": 0.99
+    },
+
+    "_note_가격설정": [
+        "price_side: same = 현재 호가에 맞춰 주문",
+        "use_order_book: true = 오더북 기반 가격 결정",
+        "order_book_top: 1 = 오더북 최상위 가격 사용"
+    ],
+    "entry_pricing": {
+        "price_side": "same",
+        "use_order_book": true,
+        "order_book_top": 1,
+        "price_last_balance": 0.0,
+        "check_depth_of_market": {
+            "enabled": false,
+            "bids_to_ask_delta": 1
+        }
+    },
+    "exit_pricing": {
+        "price_side": "same",
+        "use_order_book": true,
+        "order_book_top": 1
+    },
+
+    "_note_페어리스트": "StaticPairList: pair_whitelist에 지정된 고정 페어만 거래",
+    "pairlists": [
+        {
+            "method": "StaticPairList"
+        }
+    ],
+
+    "_note_텔레그램": [
+        "enabled: false = 비활성화 (사용하려면 true로 변경)",
+        "token: @BotFather에서 발급받은 봇 토큰 입력",
+        "chat_id: 알림 받을 텔레그램 채팅 ID 입력"
+    ],
+    "telegram": {
+        "enabled": false,
+        "token": "",
+        "chat_id": ""
+    },
+
+    "_note_웹UI": [
+        "FreqUI 웹 대시보드 설정",
+        "접속: http://127.0.0.1:8080",
+        "username/password: 반드시 변경 권장!"
+    ],
+    "api_server": {
+        "enabled": true,
+        "listen_ip_address": "127.0.0.1",
+        "listen_port": 8081,
+        "verbosity": "error",
+        "enable_openapi": false,
+        "jwt_secret_key": "",
+        "CORS_origins": [],
+        "username": "freqtrader",
+        "password": "freqtrader"
+    },
+
+    "_note_기타": [
+        "initial_state: running = 봇 시작 시 자동 거래 시작",
+        "force_entry_enable: false = 수동 강제 진입 비활성화",
+        "process_throttle_secs: 봇 메인 루프 간격 (5초)"
+    ],
+    "bot_name": "freqtrade_testnet",
+    "initial_state": "running",
+    "force_entry_enable": false,
+    "internals": {
+        "process_throttle_secs": 5
+    }
+}

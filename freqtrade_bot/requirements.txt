@@ -1,0 +1,36 @@
+# =============================================================================
+# Freqtrade Bot - Python Dependencies
+# Freqtrade 봇 - 파이썬 의존성 패키지 목록
+#
+# Install with / 설치 방법:
+#   pip install -r requirements.txt
+# =============================================================================
+
+# --- Core trading framework / 핵심 트레이딩 프레임워크 ---
+freqtrade
+
+# --- Technical analysis libraries / 기술적 분석 라이브러리 ---
+# TA-Lib requires the C library installed separately.
+# TA-Lib은 C 라이브러리를 별도로 설치해야 합니다.
+#   macOS:  brew install ta-lib
+#   Ubuntu: see setup.sh for instructions
+# TA-Lib
+
+# pandas-ta: 130+ technical indicators without TA-Lib dependency
+# pandas-ta: TA-Lib 없이도 130개 이상의 기술지표 사용 가능
+pandas-ta
+
+# --- Machine learning / 머신러닝 ---
+# LightGBM: gradient boosting for FreqAI
+# LightGBM: FreqAI용 그래디언트 부스팅
+lightgbm
+
+# --- Performance analysis / 성과 분석 ---
+# QuantStats: portfolio analytics and reporting
+# QuantStats: 포트폴리오 분석 및 리포팅
+quantstats
+
+# --- Notifications / 알림 ---
+# Telegram bot for trade alerts and remote control
+# 매매 알림 및 원격 제어용 텔레그램 봇
+python-telegram-bot

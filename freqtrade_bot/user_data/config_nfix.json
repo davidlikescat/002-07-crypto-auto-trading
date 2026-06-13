@@ -1,0 +1,128 @@
+{
+    "_note": "=== NFIX (NostalgiaForInfinityX7) 전용 설정 ===",
+    "_warning": "NFIX 공식 권장 설정 그대로 적용. 임의 수정 금지.",
+
+    "stake_currency": "USDT",
+    "stake_amount": "unlimited",
+    "tradable_balance_ratio": 0.99,
+    "max_open_trades": 6,
+
+    "dry_run": true,
+    "dry_run_wallet": 1000,
+
+    "exchange": {
+        "name": "binance",
+        "key": "R1wNjzBAlWRpBWzEKzrAGDPextwWdPROz146vtIKtchAHTN2d03pYUfWrzApmeok",
+        "secret": "pDjJDmzDTaItHXswkDgUF3UdNKKbAsblYY3N6NQrtoPd1vd7lN6oWSO15nnjsn3X",
+        "ccxt_config": {
+            "enableRateLimit": true
+        },
+        "ccxt_sync_config": {
+            "enableRateLimit": true
+        },
+        "ccxt_async_config": {
+            "enableRateLimit": true
+        },
+        "pair_whitelist": [],
+        "pair_blacklist": [
+            "(BNB)/.*",
+            "(1000.*).*/.*",
+            ".*(_PREMIUM|BEAR|BULL|HALF|HEDGE|UP|DOWN|[1235][SL])/.*",
+            "(ARS|AUD|BIDR|BRZ|BRL|CAD|CHF|EUR|GBP|HKD|IDRT|JPY|NGN|PLN|RON|RUB|SGD|TRY|UAH|USD|ZAR)/.*",
+            "(AEUR|FDUSD|BUSD|CUSD|CUSDT|DAI|SUSD|TUSD|USDC|USDN|USDP|USDT|VAI|UST|USTC|AUSD|EURI|USDS|XUSD|USD1|RLUSD|U)/.*",
+            "(ACM|AFA|ALA|ALL|ALPINE|APL|ASR|ATM|BAR|CAI|CHZ|CITY|FOR|GAL|GOZ|IBFK|JUV|LEG|NAVI|NMR|NOV|PFL|PSG|ROUSH|STV|TH|TRA|UCH|UFC|YBO)/.*",
+            "(TRUMP|MELANIA|MAGA|MAGAETH|TREMP|BODEN|STRUMP|TOOKER|TMANIA|BOBBY|BABYTRUMP|PTTRUMP|DTI|TRUMPIE|MAGAPEPE|PEPEMAGA)/.*",
+            "(MKR|OMNI|FTT|SRM|LUNA|TORN|WAVES|WNXM|XEM)/.*"
+        ]
+    },
+
+    "_note_NFIX_필수설정": [
+        "use_exit_signal: true (NFIX 필수)",
+        "exit_profit_only: false (NFIX 필수)",
+        "ignore_roi_if_entry_signal: true (NFIX 필수)",
+        "이 3가지를 변경하면 NFIX가 정상 작동하지 않음"
+    ],
+    "use_exit_signal": true,
+    "exit_profit_only": false,
+    "ignore_roi_if_entry_signal": true,
+
+    "unfilledtimeout": {
+        "entry": 10,
+        "exit": 10,
+        "exit_timeout_count": 0,
+        "unit": "minutes"
+    },
+
+    "order_types": {
+        "entry": "limit",
+        "exit": "limit",
+        "emergency_exit": "market",
+        "stoploss": "market",
+        "stoploss_on_exchange": true,
+        "stoploss_on_exchange_interval": 60,
+        "stoploss_on_exchange_limit_ratio": 0.99
+    },
+
+    "entry_pricing": {
+        "price_side": "same",
+        "use_order_book": true,
+        "order_book_top": 1,
+        "price_last_balance": 0.0,
+        "check_depth_of_market": {
+            "enabled": false,
+            "bids_to_ask_delta": 1
+        }
+    },
+    "exit_pricing": {
+        "price_side": "same",
+        "use_order_book": true,
+        "order_book_top": 1
+    },
+
+    "pairlists": [
+        {
+            "method": "VolumePairList",
+            "number_assets": 60,
+            "sort_key": "quoteVolume",
+            "min_value": 0,
+            "refresh_period": 1800
+        },
+        {
+            "method": "AgeFilter",
+            "min_days_listed": 30
+        },
+        {
+            "method": "PriceFilter",
+            "low_price_ratio": 0.01
+        },
+        {
+            "method": "SpreadFilter",
+            "max_spread_ratio": 0.005
+        }
+    ],
+
+    "telegram": {
+        "enabled": false,
+        "token": "",
+        "chat_id": ""
+    },
+
+    "api_server": {
+        "enabled": true,
+        "listen_ip_address": "127.0.0.1",
+        "listen_port": 8082,
+        "verbosity": "error",
+        "enable_openapi": false,
+        "jwt_secret_key": "",
+        "CORS_origins": [],
+        "username": "freqtrader",
+        "password": "freqtrader"
+    },
+
+    "bot_name": "freqtrade_nfix",
+    "initial_state": "running",
+    "force_entry_enable": false,
+    "internals": {
+        "process_throttle_secs": 5
+    }
+}
